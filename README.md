@@ -12,7 +12,12 @@ The interesting half is what happens when something breaks.
 - 14 automated acceptance tests: 1 normal run, 1 stop and restart, 12 provoked failures
 - 8 mutation checks: remove one protection from the program, and its test must fail
 
-The camera is still a stand-in that reads the colour of the part. The real vision program is the next step.
+- A Python vision program that learns from good parts only and judges the parts while the line runs (`vision/`, `live/`)
+- 2 live tests at real speed: a normal run, and one where the vision program is killed
+
+**Not proven yet:** the vision program has only seen drawn bottle caps. Its accuracy on real parts is unknown until real photos are taken.
+
+The 14 fast tests replace the camera with a sensor that reads the colour of the part, so they stay exact and repeatable. The live tests use the vision program.
 
 ## Rules the line must never break
 
@@ -46,6 +51,17 @@ Needs Node.js, Python 3 and Git (Git Bash on Windows).
 bash setup.sh        # simulator, pinned version
 bash check.sh        # wiring, layout, 14 tests
 python mutate.py     # do the tests really catch a missing protection?
+
+pip install -r requirements.txt
+python vision/train.py --synthetic   # learn from drawn caps
+python live/test_live.py             # vision and line together, about a minute
+```
+
+With real parts and a webcam:
+
+```sh
+python vision/capture.py             # g = good, d = defect, q = quit
+python vision/train.py data/raw      # learn, then report on parts never seen
 ```
 
 ## Known limits
