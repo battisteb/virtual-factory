@@ -1,0 +1,59 @@
+# Virtual factory: an inspection line that fails safely
+
+A simulated conveyor line stops each part, asks a vision system for a verdict, then releases the part or rejects it.
+The interesting half is what happens when something breaks.
+
+![The line rejecting a defect](docs/line.png)
+
+## What works today
+
+- PLC program in IEC 61131-3 Structured Text (`factory/plc/`)
+- 3D physical simulation in [Open Industry Project](https://github.com/Open-Industry-Project/Open-Industry-Project) (MIT licence, its parts are copied in `factory/parts/`)
+- 14 automated acceptance tests: 1 normal run, 1 stop and restart, 12 provoked failures
+- 8 mutation checks: remove one protection from the program, and its test must fail
+
+The camera is still a stand-in that reads the colour of the part. The real vision program is the next step.
+
+## Rules the line must never break
+
+1. No defect reaches the exit: checked in all 14 tests.
+2. A verdict only counts if it carries the number of the part being judged.
+3. A part that was never judged is treated as a defect.
+4. Nothing restarts without Reset, then Start.
+
+## Failures covered
+
+| Test | Failure | Reaction |
+|---|---|---|
+| 01 | Vision program dies | Stop within about 1 s |
+| 02 | Vision alive but silent | Stop after 3 s |
+| 03 | Verdict for another part | Ignored, then stop |
+| 04 | Vision unsure | Stop, a person decides |
+| 05 | Inspection eye blind | Unjudged part stopped, then rejected |
+| 06 | Part jammed | Stop; the part is no longer trusted |
+| 07 | Pusher dead | Stop, rejection retried after restart |
+| 08 | Belt motor dead | Stop within about 1 s |
+| 09 | I/O network lost | Stop, Reset refused until it returns |
+| 10 | Emergency stop while rejecting | Stop, rejection finished after restart |
+| 12 | Diverter eye blind | Belt stops before the exit |
+| 13 | Vibration alarm | Stop between two parts |
+
+## Run it
+
+Needs Node.js, Python 3 and Git (Git Bash on Windows).
+
+```sh
+bash setup.sh        # simulator, pinned version
+bash check.sh        # wiring, layout, 14 tests
+python mutate.py     # do the tests really catch a missing protection?
+```
+
+## Known limits
+
+- Simulation only: no real machine, and the emergency stop is not a certified safety function.
+- After test 12 the position of the defect is unknown. An operator must remove it before restarting; the program cannot check that they did.
+
+## How it was built
+
+I set the goals and direct the project; AI agents write the code, the scene and the tests.
+Every claim above comes from a command you can run.

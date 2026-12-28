@@ -1,0 +1,108 @@
+{
+  "name": "Pusher does not move",
+  "duration": 50,
+  "inputs": [
+    {
+      "at": 0.5,
+      "tag": "Start",
+      "value": true
+    },
+    {
+      "at": 0.7,
+      "tag": "Start",
+      "value": false
+    },
+    {
+      "at": 25,
+      "tag": "ResetPb",
+      "value": true
+    },
+    {
+      "at": 25.2,
+      "tag": "ResetPb",
+      "value": false
+    },
+    {
+      "at": 26,
+      "tag": "Start",
+      "value": true
+    },
+    {
+      "at": 26.2,
+      "tag": "Start",
+      "value": false
+    }
+  ],
+  "faults": [
+    {
+      "at": 15,
+      "until": 24,
+      "part": "pusher",
+      "kind": "actuatorDead"
+    }
+  ],
+  "checks": [
+    {
+      "eventually": true,
+      "from": 18,
+      "until": 21.3,
+      "tag": "FaultCode",
+      "equals": 6
+    },
+    {
+      "always": true,
+      "from": 21.3,
+      "until": 25.9,
+      "tag": "BeltRun",
+      "equals": false
+    },
+    {
+      "always": true,
+      "from": 21.3,
+      "until": 24.9,
+      "tag": "FaultCode",
+      "equals": 6
+    },
+    {
+      "at": 25.9,
+      "tag": "State",
+      "equals": 0
+    },
+    {
+      "at": 25.9,
+      "tag": "BeltRun",
+      "equals": false
+    },
+    {
+      "at": 50,
+      "tag": "FaultCode",
+      "equals": 0
+    },
+    {
+      "at": 50,
+      "tag": "BinCount",
+      "min": 1
+    },
+    {
+      "always": true,
+      "max": 0,
+      "probe": {
+        "count": {
+          "zone": {
+            "min": [
+              5.0,
+              0.8,
+              -0.5
+            ],
+            "max": [
+              5.2,
+              1.5,
+              0.5
+            ]
+          },
+          "color": "red"
+        }
+      }
+    }
+  ]
+}

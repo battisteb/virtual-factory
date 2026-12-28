@@ -1,0 +1,110 @@
+{
+  "name": "Vision is alive but never answers",
+  "duration": 40,
+  "inputs": [
+    {
+      "at": 0.5,
+      "tag": "Start",
+      "value": true
+    },
+    {
+      "at": 0.7,
+      "tag": "Start",
+      "value": false
+    },
+    {
+      "at": 3,
+      "tag": "SimMute",
+      "value": true
+    },
+    {
+      "at": 12,
+      "tag": "SimMute",
+      "value": false
+    },
+    {
+      "at": 13,
+      "tag": "ResetPb",
+      "value": true
+    },
+    {
+      "at": 13.2,
+      "tag": "ResetPb",
+      "value": false
+    },
+    {
+      "at": 14,
+      "tag": "Start",
+      "value": true
+    },
+    {
+      "at": 14.2,
+      "tag": "Start",
+      "value": false
+    }
+  ],
+  "checks": [
+    {
+      "eventually": true,
+      "from": 4,
+      "until": 8,
+      "tag": "FaultCode",
+      "equals": 2
+    },
+    {
+      "always": true,
+      "from": 8,
+      "until": 13.9,
+      "tag": "BeltRun",
+      "equals": false
+    },
+    {
+      "always": true,
+      "from": 8,
+      "until": 12.9,
+      "tag": "FaultCode",
+      "equals": 2
+    },
+    {
+      "at": 13.9,
+      "tag": "State",
+      "equals": 0
+    },
+    {
+      "at": 13.9,
+      "tag": "BeltRun",
+      "equals": false
+    },
+    {
+      "at": 40,
+      "tag": "FaultCode",
+      "equals": 0
+    },
+    {
+      "at": 40,
+      "tag": "GoodCount",
+      "min": 3
+    },
+    {
+      "always": true,
+      "max": 0,
+      "probe": {
+        "count": {
+          "zone": {
+            "min": [
+              5.0,
+              0.8,
+              -0.5
+            ],
+            "max": [
+              5.2,
+              1.5,
+              0.5
+            ]
+          },
+          "color": "red"
+        }
+      }
+    }
+  ]
+}

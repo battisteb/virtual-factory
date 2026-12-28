@@ -1,0 +1,21 @@
+{
+  "version": 9,
+  "name": "factory",
+  "scene": "scene.json",
+  "packages": [
+    "parts/oip.belt-conveyor",
+    "parts/oip.box-spawner",
+    "parts/oip.box",
+    "parts/oip.diffuse-sensor",
+    "parts/oip.color-sensor",
+    "parts/oip.diverter",
+    "parts/oip.despawner",
+    "parts/oip.push-button",
+    "parts/oip.stack-light"
+  ],
+  "program": [
+    "plc/LineControl.st",
+    "plc/VisionSim.st",
+    "plc/Main.st"
+  ]
+}

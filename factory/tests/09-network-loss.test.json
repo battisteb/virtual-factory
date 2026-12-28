@@ -1,0 +1,118 @@
+{
+  "name": "I/O network drops while rejecting",
+  "duration": 50,
+  "inputs": [
+    {
+      "at": 0.5,
+      "tag": "Start",
+      "value": true
+    },
+    {
+      "at": 0.7,
+      "tag": "Start",
+      "value": false
+    },
+    {
+      "at": 20,
+      "tag": "ResetPb",
+      "value": true
+    },
+    {
+      "at": 20.2,
+      "tag": "ResetPb",
+      "value": false
+    },
+    {
+      "at": 24,
+      "tag": "ResetPb",
+      "value": true
+    },
+    {
+      "at": 24.2,
+      "tag": "ResetPb",
+      "value": false
+    },
+    {
+      "at": 25,
+      "tag": "Start",
+      "value": true
+    },
+    {
+      "at": 25.2,
+      "tag": "Start",
+      "value": false
+    }
+  ],
+  "faults": [
+    {
+      "at": 18.9,
+      "until": 22,
+      "kind": "commsLoss",
+      "statusTag": "IoFault"
+    }
+  ],
+  "checks": [
+    {
+      "eventually": true,
+      "from": 18.9,
+      "until": 19.2,
+      "tag": "FaultCode",
+      "equals": 7
+    },
+    {
+      "always": true,
+      "from": 19.2,
+      "until": 24.9,
+      "tag": "BeltRun",
+      "equals": false
+    },
+    {
+      "always": true,
+      "from": 19.2,
+      "until": 23.9,
+      "tag": "FaultCode",
+      "equals": 7
+    },
+    {
+      "at": 24.9,
+      "tag": "State",
+      "equals": 0
+    },
+    {
+      "at": 24.9,
+      "tag": "BeltRun",
+      "equals": false
+    },
+    {
+      "at": 50,
+      "tag": "FaultCode",
+      "equals": 0
+    },
+    {
+      "at": 50,
+      "tag": "BinCount",
+      "min": 1
+    },
+    {
+      "always": true,
+      "max": 0,
+      "probe": {
+        "count": {
+          "zone": {
+            "min": [
+              5.0,
+              0.8,
+              -0.5
+            ],
+            "max": [
+              5.2,
+              1.5,
+              0.5
+            ]
+          },
+          "color": "red"
+        }
+      }
+    }
+  ]
+}

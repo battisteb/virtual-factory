@@ -1,0 +1,106 @@
+{
+  "name": "Normal stop with a defect on the belt",
+  "duration": 45,
+  "inputs": [
+    {
+      "at": 0.5,
+      "tag": "Start",
+      "value": true
+    },
+    {
+      "at": 0.7,
+      "tag": "Start",
+      "value": false
+    },
+    {
+      "at": 16.5,
+      "tag": "StopPb",
+      "value": true
+    },
+    {
+      "at": 16.7,
+      "tag": "StopPb",
+      "value": false
+    },
+    {
+      "at": 20,
+      "tag": "Start",
+      "value": true
+    },
+    {
+      "at": 20.2,
+      "tag": "Start",
+      "value": false
+    }
+  ],
+  "checks": [
+    {
+      "always": true,
+      "from": 0,
+      "until": 45,
+      "tag": "FaultCode",
+      "equals": 0
+    },
+    {
+      "always": true,
+      "from": 16.7,
+      "until": 19.9,
+      "tag": "BeltRun",
+      "equals": false
+    },
+    {
+      "at": 45,
+      "tag": "BinCount",
+      "min": 1
+    },
+    {
+      "at": 45,
+      "tag": "BinCount",
+      "equals": {
+        "tag": "RejectCount"
+      }
+    },
+    {
+      "always": true,
+      "max": 0,
+      "probe": {
+        "count": {
+          "zone": {
+            "min": [
+              5.0,
+              0.8,
+              -0.5
+            ],
+            "max": [
+              5.2,
+              1.5,
+              0.5
+            ]
+          },
+          "color": "red"
+        }
+      }
+    },
+    {
+      "always": true,
+      "max": 0,
+      "probe": {
+        "count": {
+          "zone": {
+            "min": [
+              3.2,
+              0,
+              0.55
+            ],
+            "max": [
+              4.6,
+              0.75,
+              1.5
+            ]
+          },
+          "color": "#ffffff"
+        }
+      }
+    }
+  ]
+}

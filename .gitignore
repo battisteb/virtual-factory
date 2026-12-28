@@ -1,0 +1,6 @@
+.oip/
+__pycache__/
+.venv/
+*.log
+data/raw/
+factory/shots/

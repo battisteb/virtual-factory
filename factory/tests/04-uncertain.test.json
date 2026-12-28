@@ -1,0 +1,110 @@
+{
+  "name": "Vision is not sure: a person decides",
+  "duration": 20,
+  "inputs": [
+    {
+      "at": 0.5,
+      "tag": "Start",
+      "value": true
+    },
+    {
+      "at": 0.7,
+      "tag": "Start",
+      "value": false
+    },
+    {
+      "at": 8,
+      "tag": "PartColour",
+      "value": 3
+    },
+    {
+      "at": 13,
+      "tag": "PartColour",
+      "value": 0
+    },
+    {
+      "at": 14,
+      "tag": "ResetPb",
+      "value": true
+    },
+    {
+      "at": 14.2,
+      "tag": "ResetPb",
+      "value": false
+    },
+    {
+      "at": 15,
+      "tag": "Start",
+      "value": true
+    },
+    {
+      "at": 15.2,
+      "tag": "Start",
+      "value": false
+    }
+  ],
+  "checks": [
+    {
+      "eventually": true,
+      "from": 9,
+      "until": 10.3,
+      "tag": "FaultCode",
+      "equals": 3
+    },
+    {
+      "always": true,
+      "from": 10.3,
+      "until": 14.9,
+      "tag": "BeltRun",
+      "equals": false
+    },
+    {
+      "always": true,
+      "from": 10.3,
+      "until": 13.9,
+      "tag": "FaultCode",
+      "equals": 3
+    },
+    {
+      "at": 14.9,
+      "tag": "State",
+      "equals": 0
+    },
+    {
+      "at": 14.9,
+      "tag": "BeltRun",
+      "equals": false
+    },
+    {
+      "at": 20,
+      "tag": "FaultCode",
+      "equals": 0
+    },
+    {
+      "at": 20,
+      "tag": "GoodCount",
+      "min": 2
+    },
+    {
+      "always": true,
+      "max": 0,
+      "probe": {
+        "count": {
+          "zone": {
+            "min": [
+              5.0,
+              0.8,
+              -0.5
+            ],
+            "max": [
+              5.2,
+              1.5,
+              0.5
+            ]
+          },
+          "color": "red"
+        }
+      }
+    }
+  ]
+}

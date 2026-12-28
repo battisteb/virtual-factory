@@ -1,0 +1,61 @@
+{
+  "name": "Defect lost: the belt stops before the exit",
+  "duration": 40,
+  "inputs": [
+    {
+      "at": 0.5,
+      "tag": "Start",
+      "value": true
+    },
+    {
+      "at": 0.7,
+      "tag": "Start",
+      "value": false
+    }
+  ],
+  "faults": [
+    {
+      "at": 14,
+      "part": "divert_eye",
+      "kind": "sensorStuck",
+      "value": false
+    }
+  ],
+  "checks": [
+    {
+      "eventually": true,
+      "from": 18,
+      "until": 19.6,
+      "tag": "FaultCode",
+      "equals": 4
+    },
+    {
+      "always": true,
+      "from": 19.6,
+      "until": 40,
+      "tag": "BeltRun",
+      "equals": false
+    },
+    {
+      "always": true,
+      "max": 0,
+      "probe": {
+        "count": {
+          "zone": {
+            "min": [
+              5.0,
+              0.8,
+              -0.5
+            ],
+            "max": [
+              5.2,
+              1.5,
+              0.5
+            ]
+          },
+          "color": "red"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,110 @@
+{
+  "name": "Vision program dies",
+  "duration": 45,
+  "inputs": [
+    {
+      "at": 0.5,
+      "tag": "Start",
+      "value": true
+    },
+    {
+      "at": 0.7,
+      "tag": "Start",
+      "value": false
+    },
+    {
+      "at": 7,
+      "tag": "SimDead",
+      "value": true
+    },
+    {
+      "at": 14,
+      "tag": "SimDead",
+      "value": false
+    },
+    {
+      "at": 15,
+      "tag": "ResetPb",
+      "value": true
+    },
+    {
+      "at": 15.2,
+      "tag": "ResetPb",
+      "value": false
+    },
+    {
+      "at": 16,
+      "tag": "Start",
+      "value": true
+    },
+    {
+      "at": 16.2,
+      "tag": "Start",
+      "value": false
+    }
+  ],
+  "checks": [
+    {
+      "eventually": true,
+      "from": 7,
+      "until": 8.5,
+      "tag": "FaultCode",
+      "equals": 1
+    },
+    {
+      "always": true,
+      "from": 8.5,
+      "until": 15.9,
+      "tag": "BeltRun",
+      "equals": false
+    },
+    {
+      "always": true,
+      "from": 8.5,
+      "until": 14.9,
+      "tag": "FaultCode",
+      "equals": 1
+    },
+    {
+      "at": 15.9,
+      "tag": "State",
+      "equals": 0
+    },
+    {
+      "at": 15.9,
+      "tag": "BeltRun",
+      "equals": false
+    },
+    {
+      "at": 45,
+      "tag": "FaultCode",
+      "equals": 0
+    },
+    {
+      "at": 45,
+      "tag": "GoodCount",
+      "min": 4
+    },
+    {
+      "always": true,
+      "max": 0,
+      "probe": {
+        "count": {
+          "zone": {
+            "min": [
+              5.0,
+              0.8,
+              -0.5
+            ],
+            "max": [
+              5.2,
+              1.5,
+              0.5
+            ]
+          },
+          "color": "red"
+        }
+      }
+    }
+  ]
+}

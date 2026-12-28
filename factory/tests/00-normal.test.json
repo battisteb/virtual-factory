@@ -1,0 +1,89 @@
+{
+  "name": "Good parts leave, defects are rejected",
+  "duration": 60,
+  "inputs": [
+    {
+      "at": 0.5,
+      "tag": "Start",
+      "value": true
+    },
+    {
+      "at": 0.7,
+      "tag": "Start",
+      "value": false
+    }
+  ],
+  "checks": [
+    {
+      "always": true,
+      "from": 0,
+      "until": 60,
+      "tag": "FaultCode",
+      "equals": 0
+    },
+    {
+      "at": 60,
+      "tag": "GoodCount",
+      "min": 4
+    },
+    {
+      "at": 60,
+      "tag": "RejectCount",
+      "min": 2
+    },
+    {
+      "at": 60,
+      "tag": "BinCount",
+      "equals": {
+        "tag": "RejectCount"
+      }
+    },
+    {
+      "eventually": true,
+      "tag": "ExitCount",
+      "min": 3
+    },
+    {
+      "always": true,
+      "max": 0,
+      "probe": {
+        "count": {
+          "zone": {
+            "min": [
+              5.0,
+              0.8,
+              -0.5
+            ],
+            "max": [
+              5.2,
+              1.5,
+              0.5
+            ]
+          },
+          "color": "red"
+        }
+      }
+    },
+    {
+      "always": true,
+      "max": 0,
+      "probe": {
+        "count": {
+          "zone": {
+            "min": [
+              3.2,
+              0,
+              0.55
+            ],
+            "max": [
+              4.6,
+              0.75,
+              1.5
+            ]
+          },
+          "color": "#ffffff"
+        }
+      }
+    }
+  ]
+}

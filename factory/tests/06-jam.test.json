@@ -1,0 +1,146 @@
+{
+  "name": "A part jams, then is no longer trusted",
+  "duration": 50,
+  "inputs": [
+    {
+      "at": 0.5,
+      "tag": "Start",
+      "value": true
+    },
+    {
+      "at": 0.7,
+      "tag": "Start",
+      "value": false
+    },
+    {
+      "at": 14,
+      "tag": "ResetPb",
+      "value": true
+    },
+    {
+      "at": 14.2,
+      "tag": "ResetPb",
+      "value": false
+    },
+    {
+      "at": 15,
+      "tag": "Start",
+      "value": true
+    },
+    {
+      "at": 15.2,
+      "tag": "Start",
+      "value": false
+    },
+    {
+      "at": 22,
+      "tag": "ResetPb",
+      "value": true
+    },
+    {
+      "at": 22.2,
+      "tag": "ResetPb",
+      "value": false
+    },
+    {
+      "at": 23,
+      "tag": "Start",
+      "value": true
+    },
+    {
+      "at": 23.2,
+      "tag": "Start",
+      "value": false
+    }
+  ],
+  "faults": [
+    {
+      "at": 5,
+      "until": 13,
+      "kind": "jam",
+      "zone": {
+        "min": [
+          2.9,
+          0.8,
+          -0.5
+        ],
+        "max": [
+          3.3,
+          1.4,
+          0.5
+        ]
+      }
+    }
+  ],
+  "checks": [
+    {
+      "eventually": true,
+      "from": 5,
+      "until": 9,
+      "tag": "FaultCode",
+      "equals": 4
+    },
+    {
+      "always": true,
+      "from": 9,
+      "until": 14.9,
+      "tag": "BeltRun",
+      "equals": false
+    },
+    {
+      "eventually": true,
+      "from": 15,
+      "until": 20,
+      "tag": "FaultCode",
+      "equals": 5
+    },
+    {
+      "always": true,
+      "from": 20,
+      "until": 22.9,
+      "tag": "BeltRun",
+      "equals": false
+    },
+    {
+      "at": 22.9,
+      "tag": "State",
+      "equals": 0
+    },
+    {
+      "at": 22.9,
+      "tag": "BeltRun",
+      "equals": false
+    },
+    {
+      "at": 50,
+      "tag": "FaultCode",
+      "equals": 0
+    },
+    {
+      "at": 50,
+      "tag": "BinCount",
+      "min": 1
+    },
+    {
+      "always": true,
+      "max": 0,
+      "probe": {
+        "count": {
+          "zone": {
+            "min": [
+              5.0,
+              0.8,
+              -0.5
+            ],
+            "max": [
+              5.2,
+              1.5,
+              0.5
+            ]
+          },
+          "color": "red"
+        }
+      }
+    }
+  ]
+}

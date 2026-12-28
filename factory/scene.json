@@ -1,0 +1,198 @@
+{
+  "version": 4,
+  "parts": [
+    {
+      "id": "belt",
+      "type": "part",
+      "packageId": "oip.belt-conveyor",
+      "position": [
+        0,
+        0.8,
+        0
+      ],
+      "rotationY": 0,
+      "params": {
+        "fpmUnits": false,
+        "segments": [
+          [
+            6,
+            0
+          ]
+        ],
+        "width": 0.8,
+        "speed": 0.5,
+        "guardOpenings": [
+          [
+            3.4,
+            4.6,
+            1
+          ]
+        ],
+        "runTag": "BeltRun",
+        "runningTag": "BeltMoving",
+        "standHeight": 0.8
+      }
+    },
+    {
+      "id": "feeder",
+      "type": "part",
+      "packageId": "oip.box-spawner",
+      "position": [
+        0.4,
+        1,
+        0
+      ],
+      "rotationY": 0,
+      "params": {
+        "boxesPerMinute": 12,
+        "boxColors": "#ffffff,#ffffff,#ff0000",
+        "length": 0.3,
+        "width": 0.3,
+        "height": 0.3,
+        "mass": 2,
+        "keepSpacing": true,
+        "runTag": "FeedRun"
+      }
+    },
+    {
+      "id": "inspect_eye",
+      "type": "part",
+      "packageId": "oip.diffuse-sensor",
+      "position": [
+        2.5,
+        0.83,
+        -0.5
+      ],
+      "rotationY": 0,
+      "params": {
+        "maxRange": 0.9,
+        "tag": "InspectEye"
+      }
+    },
+    {
+      "id": "colour_eye",
+      "type": "part",
+      "packageId": "oip.color-sensor",
+      "position": [
+        2.4,
+        0.83,
+        -0.5
+      ],
+      "rotationY": 0,
+      "params": {
+        "maxRange": 0.9,
+        "colorTag": "PartColour"
+      }
+    },
+    {
+      "id": "divert_eye",
+      "type": "part",
+      "packageId": "oip.diffuse-sensor",
+      "position": [
+        4.3,
+        0.83,
+        -0.5
+      ],
+      "rotationY": 0,
+      "params": {
+        "maxRange": 0.9,
+        "tag": "DivertEye"
+      }
+    },
+    {
+      "id": "pusher",
+      "type": "part",
+      "packageId": "oip.diverter",
+      "position": [
+        4,
+        0.6,
+        -1.55
+      ],
+      "rotationY": 3.141593,
+      "params": {
+        "divertTime": 0.5,
+        "divertDistance": 0.9,
+        "tag": "PusherOut",
+        "standHeight": 0.6
+      }
+    },
+    {
+      "id": "reject_eye",
+      "type": "part",
+      "packageId": "oip.diffuse-sensor",
+      "position": [
+        3.4,
+        0.65,
+        0.68
+      ],
+      "rotationY": 1.570796,
+      "params": {
+        "maxRange": 1.4,
+        "tag": "RejectEye"
+      }
+    },
+    {
+      "id": "reject_bin",
+      "type": "part",
+      "packageId": "oip.despawner",
+      "position": [
+        4.1,
+        0,
+        0.95
+      ],
+      "rotationY": 0,
+      "params": {
+        "length": 1.2,
+        "width": 0.8,
+        "height": 0.3,
+        "countTag": "BinCount"
+      }
+    },
+    {
+      "id": "good_exit",
+      "type": "part",
+      "packageId": "oip.despawner",
+      "position": [
+        6.6,
+        0,
+        0
+      ],
+      "rotationY": 0,
+      "params": {
+        "length": 0.9,
+        "width": 1,
+        "height": 0.7,
+        "countTag": "ExitCount"
+      }
+    },
+    {
+      "id": "estop",
+      "type": "part",
+      "packageId": "oip.push-button",
+      "position": [
+        1.6,
+        0.72,
+        0.47
+      ],
+      "rotationY": 0,
+      "params": {
+        "emergencyStop": true,
+        "tag": "EStopOk"
+      }
+    },
+    {
+      "id": "lights",
+      "type": "part",
+      "packageId": "oip.stack-light",
+      "position": [
+        2.9,
+        0.8,
+        -0.6
+      ],
+      "rotationY": 0,
+      "params": {
+        "tag": "Lamps"
+      }
+    }
+  ]
+}
