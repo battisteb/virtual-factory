@@ -1,0 +1,11 @@
+{
+  "name": "Story for the video: sorting, then a vision failure and a restart",
+  "duration": 33,
+  "inputs": [
+    { "at": 0.5, "tag": "Start", "value": true }, { "at": 0.7, "tag": "Start", "value": false },
+    { "at": 21.5, "tag": "SimDead", "value": true }, { "at": 26.5, "tag": "SimDead", "value": false },
+    { "at": 27.5, "tag": "ResetPb", "value": true }, { "at": 27.7, "tag": "ResetPb", "value": false },
+    { "at": 28.5, "tag": "Start", "value": true }, { "at": 28.7, "tag": "Start", "value": false }
+  ],
+  "checks": [{ "at": 21, "tag": "RejectCount", "equals": 1 }, { "at": 25, "tag": "FaultCode", "equals": 1 }, { "at": 32, "tag": "BeltRun", "equals": true }]
+}

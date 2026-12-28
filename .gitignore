@@ -2,6 +2,6 @@
 __pycache__/
 .venv/
 *.log
-data/raw/
 factory/shots/
-data/model.npz
+data/
+video/out/

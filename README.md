@@ -3,7 +3,9 @@
 A simulated conveyor line stops each part, asks a vision system for a verdict, then releases the part or rejects it.
 The interesting half is what happens when something breaks.
 
-![The line rejecting a defect](docs/line.png)
+![The line rejects a defect, then stops when the vision program dies](docs/line.gif)
+
+[Same film, sharper, 30 seconds](docs/line.mp4)
 
 ## What works today
 
@@ -57,12 +59,14 @@ python vision/train.py --synthetic   # learn from drawn caps
 python live/test_live.py             # vision and line together, about a minute
 ```
 
-With real parts and a webcam:
+With real parts, such as drinks cans seen from above:
 
 ```sh
-python vision/capture.py             # g = good, d = defect, q = quit
-python vision/train.py data/raw      # learn, then report on parts never seen
+python vision/check.py folder        # a few trial photos: is the part found, is there glare?
+python vision/train.py data/raw      # one folder per can: data/raw/can1/good, data/raw/can1/defect
 ```
+
+Each can is judged by a model that never saw it. Turning one can ten times is still one can.
 
 ## Known limits
 

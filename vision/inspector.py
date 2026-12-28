@@ -9,8 +9,15 @@ GOOD, DEFECT, UNSURE = 1, 2, 3
 ANGLES, RADII = 256, 64
 
 
-def unroll(image):
-    """The part as an angle x radius picture, or None when no single round part is in view."""
+def locate(image):
+    """(shrunk picture, centre x, centre y, radius) of the one round part in view, or None."""
+    if min(image.shape[:2]) > 480:  # phone photos are huge: bring every source to one scale
+        scale = 480 / min(image.shape[:2])
+        image = cv2.resize(image, None, fx=scale, fy=scale, interpolation=cv2.INTER_AREA)
+    return _locate(image)
+
+
+def _locate(image):
     blurred = cv2.GaussianBlur(image, (5, 5), 0).astype(np.float32)
     border = np.concatenate([blurred[:8].reshape(-1, 3), blurred[-8:].reshape(-1, 3),
                              blurred[:, :8].reshape(-1, 3), blurred[:, -8:].reshape(-1, 3)])
@@ -27,6 +34,15 @@ def unroll(image):
         return None
     if x - radius < 1 or y - radius < 1 or x + radius > width - 2 or y + radius > height - 2:
         return None  # cut by the edge of the picture
+    return image, x, y, radius
+
+
+def unroll(image):
+    """The part as an angle x radius picture, or None when no single round part is in view."""
+    found = locate(image)
+    if found is None:
+        return None
+    image, x, y, radius = found
     grey = cv2.cvtColor(image, cv2.COLOR_BGR2GRAY)
     polar = cv2.warpPolar(grey, (RADII, ANGLES), (x, y), radius * 1.02, cv2.WARP_POLAR_LINEAR).astype(np.float32)
     polar = cv2.GaussianBlur(polar, (3, 3), 0)
@@ -44,19 +60,30 @@ class Inspector:
         self.mean, self.spread, self.accept, self.reject = mean, spread, float(accept), float(reject)
 
     @classmethod
-    def learn(cls, good_images):
-        parts = [p for p in map(unroll, good_images) if p is not None]
+    def learn(cls, parts, owners=None):
+        """Learns from unrolled good parts. `owners` says which object each picture shows.
+
+        The limits come from objects the mean never saw: one can turned ten times is still one can."""
         if len(parts) < 10:
-            raise ValueError(f"need at least 10 readable good parts, got {len(parts)}")
-        fit, held_out = parts[::2] + parts[1::4], parts[3::4]  # thresholds come from parts the mean never saw
-        mean = fit[0]
-        for _ in range(3):
-            mean = np.mean([turn_to(p, mean) for p in fit], axis=0)
-        spread = np.std([turn_to(p, mean) for p in fit], axis=0) + 0.12
-        model = cls(mean, spread, 0, 0)
-        worst = max(model.score(p) for p in held_out)
+            raise ValueError(f"need at least 10 readable good pictures, got {len(parts)}")
+        owners = np.arange(len(parts)) % 4 if owners is None else np.asarray(owners)
+        names = np.unique(owners)
+        if len(names) < 3:
+            raise ValueError(f"need at least 3 different objects, got {len(names)}")
+        worst = 0
+        for name in names:
+            others = cls._fit([p for p, o in zip(parts, owners) if o != name])
+            worst = max([worst] + [others.score(p) for p, o in zip(parts, owners) if o == name])
+        model = cls._fit(parts)
         model.accept, model.reject = 1.1 * worst, 1.4 * worst
         return model
+
+    @classmethod
+    def _fit(cls, parts):
+        mean = parts[0]
+        for _ in range(3):
+            mean = np.mean([turn_to(p, mean) for p in parts], axis=0)
+        return cls(mean, np.std([turn_to(p, mean) for p in parts], axis=0) + 0.12, 0, 0)
 
     def score(self, polar):
         gap = np.abs(turn_to(polar, self.mean) - self.mean) / self.spread
@@ -64,7 +91,9 @@ class Inspector:
         return float(gap[-gap.size // 200:].mean())  # the worst 0.5 % of the surface
 
     def judge(self, image):
-        polar = unroll(image)
+        return self.judge_unrolled(unroll(image))
+
+    def judge_unrolled(self, polar):
         if polar is None:
             return UNSURE, None
         score = self.score(polar)
