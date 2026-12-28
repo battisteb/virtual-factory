@@ -15,6 +15,7 @@ The interesting half is what happens when something breaks.
 - 8 mutation checks: remove one protection from the program, and its test must fail
 
 - A Python vision program that learns from good parts only and judges the parts while the line runs (`vision/`, `live/`)
+- The same program running on an external controller, [OpenPLC Runtime](https://github.com/Autonomy-Logic/openplc-runtime) v4, wired to the plant over Modbus TCP (28 signals)
 - 2 live tests at real speed: a normal run, and one where the vision program is killed
 
 **Not proven yet:** the vision program has only seen drawn bottle caps. Its accuracy on real parts is unknown until real photos are taken.
@@ -59,6 +60,12 @@ python vision/train.py --synthetic   # learn from drawn caps
 python live/test_live.py             # vision and line together, about a minute
 ```
 
+With [OpenPLC Runtime 4.4.1](https://github.com/Autonomy-Logic/openplc-runtime/releases) for Windows installed:
+
+```sh
+node live/openplc.mjs                # the line driven by the external controller, about 2 minutes
+```
+
 With real parts, such as drinks cans seen from above:
 
 ```sh
@@ -71,6 +78,7 @@ Each can is judged by a model that never saw it. Turning one can ten times is st
 ## Known limits
 
 - Simulation only: no real machine, and the emergency stop is not a certified safety function.
+- On OpenPLC, one scenario is tested: sorting, then the loss of the vision program. The other failures, and a cut of the Modbus link itself, are tested only inside the simulator or not yet.
 - After test 12 the position of the defect is unknown. An operator must remove it before restarting; the program cannot check that they did.
 
 ## How it was built

@@ -38,6 +38,7 @@ def run(name, port, results):
     results[name] = (code, log, vision.stdout.read())
 
 
+sys.stdout.reconfigure(encoding="utf-8")
 results = {}
 threads = [threading.Thread(target=run, args=(name, 5601 + i, results)) for i, name in enumerate(CASES)]
 for t in threads:
